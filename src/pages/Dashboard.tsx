@@ -11,11 +11,11 @@ const stats = [
 ];
 
 const recentCalls = [
-  { customer: "Sarah Johnson", phone: "+1 (555) 123-4567", type: "Lead", status: "Completed", duration: "5:23", date: "2 min ago" },
-  { customer: "Michael Chen", phone: "+1 (555) 234-5678", type: "Support", status: "Completed", duration: "3:45", date: "15 min ago" },
-  { customer: "Emma Wilson", phone: "+1 (555) 345-6789", type: "Lead", status: "Missed", duration: "—", date: "1 hr ago" },
-  { customer: "James Brown", phone: "+1 (555) 456-7890", type: "Sales", status: "Completed", duration: "8:12", date: "2 hrs ago" },
-  { customer: "Lisa Davis", phone: "+1 (555) 567-8901", type: "Complaint", status: "In Progress", duration: "2:10", date: "3 hrs ago" },
+  { customer: "Sarah Johnson", phone: "+1 (555) 123-4567", assignedNumber: "+1 (555) 100-0001", type: "Lead", status: "Completed", duration: "5:23", date: "2 min ago" },
+  { customer: "Michael Chen", phone: "+1 (555) 234-5678", assignedNumber: "+1 (555) 100-0002", type: "Support", status: "Completed", duration: "3:45", date: "15 min ago" },
+  { customer: "Emma Wilson", phone: "+1 (555) 345-6789", assignedNumber: "+1 (555) 100-0003", type: "Lead", status: "Missed", duration: "—", date: "1 hr ago" },
+  { customer: "James Brown", phone: "+1 (555) 456-7890", assignedNumber: "+1 (555) 100-0004", type: "Sales", status: "Completed", duration: "8:12", date: "2 hrs ago" },
+  { customer: "Lisa Davis", phone: "+1 (555) 567-8901", assignedNumber: "+1 (555) 100-0005", type: "Complaint", status: "In Progress", duration: "2:10", date: "3 hrs ago" },
 ];
 
 const statusColor = (s: string) => {
@@ -72,7 +72,8 @@ export default function Dashboard() {
             <TableHeader>
               <TableRow>
                 <TableHead>Customer</TableHead>
-                <TableHead>Phone</TableHead>
+                <TableHead>Customer Phone</TableHead>
+                <TableHead>Assigned Number</TableHead>
                 <TableHead>Type</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Duration</TableHead>
@@ -84,6 +85,12 @@ export default function Dashboard() {
                 <TableRow key={i}>
                   <TableCell className="font-medium">{c.customer}</TableCell>
                   <TableCell className="text-muted-foreground">{c.phone}</TableCell>
+                  <TableCell>
+                    <div className="flex items-center gap-1.5">
+                      <Phone className="w-3.5 h-3.5 text-primary" />
+                      <span className="font-medium text-primary">{c.assignedNumber}</span>
+                    </div>
+                  </TableCell>
                   <TableCell><Badge className={typeColor(c.type)}>{c.type}</Badge></TableCell>
                   <TableCell><Badge className={statusColor(c.status)}>{c.status}</Badge></TableCell>
                   <TableCell>{c.duration}</TableCell>

@@ -5,8 +5,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import DashboardLayout from "./components/DashboardLayout";
 import Dashboard from "./pages/Dashboard";
-import PhoneNumbers from "./pages/PhoneNumbers";
-import AIAgents from "./pages/AIAgents";
 import AITraining from "./pages/AITraining";
 import Calls from "./pages/Calls";
 import CallDetail from "./pages/CallDetail";
@@ -32,8 +30,6 @@ const App = () => (
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route element={<DashboardLayout />}>
             <Route path="/" element={<Dashboard />} />
-            <Route path="/phone-numbers" element={<PhoneNumbers />} />
-            <Route path="/ai-agents" element={<AIAgents />} />
             <Route path="/ai-training" element={<AITraining />} />
             <Route path="/calls" element={<Calls />} />
             <Route path="/calls/:id" element={<CallDetail />} />
