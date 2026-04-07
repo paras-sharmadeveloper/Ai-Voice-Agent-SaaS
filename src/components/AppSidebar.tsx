@@ -1,8 +1,6 @@
 import { NavLink, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
-  Phone,
-  Bot,
   Brain,
   PhoneCall,
   Users,
