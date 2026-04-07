@@ -14,8 +14,6 @@ import {
 
 const mainMenu = [
   { label: "Dashboard", icon: LayoutDashboard, path: "/" },
-  { label: "Phone Numbers", icon: Phone, path: "/phone-numbers" },
-  { label: "AI Agents", icon: Bot, path: "/ai-agents" },
   { label: "AI Training", icon: Brain, path: "/ai-training" },
   { label: "Calls", icon: PhoneCall, path: "/calls" },
   { label: "Customers", icon: Users, path: "/customers" },

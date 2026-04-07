@@ -30,8 +30,6 @@ const App = () => (
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route element={<DashboardLayout />}>
             <Route path="/" element={<Dashboard />} />
-            <Route path="/phone-numbers" element={<PhoneNumbers />} />
-            <Route path="/ai-agents" element={<AIAgents />} />
             <Route path="/ai-training" element={<AITraining />} />
             <Route path="/calls" element={<Calls />} />
             <Route path="/calls/:id" element={<CallDetail />} />
