@@ -1,7 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Badge } from "@/components/ui/badge";
-import { Phone, Users, PhoneMissed, Clock, TrendingUp, TrendingDown } from "lucide-react";
+import { Phone, Users, PhoneMissed, Clock, TrendingUp, TrendingDown, User } from "lucide-react";
 
 const stats = [
   { label: "Total Calls", value: "2,847", change: "+12.5%", positive: true, icon: Phone },
@@ -10,26 +8,13 @@ const stats = [
   { label: "Avg Call Duration", value: "4m 32s", change: "+0.8%", positive: true, icon: Clock },
 ];
 
-const recentCalls = [
-  { customer: "Sarah Johnson", phone: "+1 (555) 123-4567", assignedNumber: "+1 (555) 100-0001", type: "Lead", status: "Completed", duration: "5:23", date: "2 min ago" },
-  { customer: "Michael Chen", phone: "+1 (555) 234-5678", assignedNumber: "+1 (555) 100-0002", type: "Support", status: "Completed", duration: "3:45", date: "15 min ago" },
-  { customer: "Emma Wilson", phone: "+1 (555) 345-6789", assignedNumber: "+1 (555) 100-0003", type: "Lead", status: "Missed", duration: "—", date: "1 hr ago" },
-  { customer: "James Brown", phone: "+1 (555) 456-7890", assignedNumber: "+1 (555) 100-0004", type: "Sales", status: "Completed", duration: "8:12", date: "2 hrs ago" },
-  { customer: "Lisa Davis", phone: "+1 (555) 567-8901", assignedNumber: "+1 (555) 100-0005", type: "Complaint", status: "In Progress", duration: "2:10", date: "3 hrs ago" },
+const assignedNumbers = [
+  { client: "Sarah Johnson", number: "+1 (555) 100-0001", status: "Active" },
+  { client: "Michael Chen", number: "+1 (555) 100-0002", status: "Active" },
+  { client: "Emma Wilson", number: "+1 (555) 100-0003", status: "Active" },
+  { client: "James Brown", number: "+1 (555) 100-0004", status: "Inactive" },
+  { client: "Lisa Davis", number: "+1 (555) 100-0005", status: "Active" },
 ];
-
-const statusColor = (s: string) => {
-  if (s === "Completed") return "bg-success/10 text-success border-0";
-  if (s === "Missed") return "bg-destructive/10 text-destructive border-0";
-  return "bg-muted text-muted-foreground border-0";
-};
-
-const typeColor = (t: string) => {
-  if (t === "Lead") return "bg-primary/10 text-primary border-0";
-  if (t === "Support") return "bg-accent text-accent-foreground border-0";
-  if (t === "Sales") return "bg-primary/10 text-primary border-0";
-  return "bg-warning/10 text-warning border-0";
-};
 
 export default function Dashboard() {
   return (
@@ -65,40 +50,35 @@ export default function Dashboard() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Recent Calls</CardTitle>
+          <CardTitle className="text-base">Client Assigned Numbers</CardTitle>
         </CardHeader>
         <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Customer</TableHead>
-                <TableHead>Customer Phone</TableHead>
-                <TableHead>Assigned Number</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Duration</TableHead>
-                <TableHead>Date</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {recentCalls.map((c, i) => (
-                <TableRow key={i}>
-                  <TableCell className="font-medium">{c.customer}</TableCell>
-                  <TableCell className="text-muted-foreground">{c.phone}</TableCell>
-                  <TableCell>
-                    <div className="inline-flex items-center gap-1.5 bg-primary/10 text-primary px-2.5 py-1 rounded-lg">
-                      <Phone className="w-3.5 h-3.5" />
-                      <span className="font-semibold text-sm tracking-wide">{c.assignedNumber}</span>
-                    </div>
-                  </TableCell>
-                  <TableCell><Badge className={typeColor(c.type)}>{c.type}</Badge></TableCell>
-                  <TableCell><Badge className={statusColor(c.status)}>{c.status}</Badge></TableCell>
-                  <TableCell>{c.duration}</TableCell>
-                  <TableCell className="text-muted-foreground">{c.date}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {assignedNumbers.map((item, i) => (
+              <div
+                key={i}
+                className="flex items-center gap-4 p-4 rounded-xl border border-border bg-card hover:shadow-md transition-shadow"
+              >
+                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                  <User className="w-5 h-5 text-primary" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="font-semibold text-sm text-foreground truncate">{item.client}</p>
+                  <div className="flex items-center gap-1.5 mt-1">
+                    <Phone className="w-3.5 h-3.5 text-primary" />
+                    <span className="text-sm font-medium text-primary">{item.number}</span>
+                  </div>
+                </div>
+                <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${
+                  item.status === "Active"
+                    ? "bg-success/10 text-success"
+                    : "bg-muted text-muted-foreground"
+                }`}>
+                  {item.status}
+                </span>
+              </div>
+            ))}
+          </div>
         </CardContent>
       </Card>
     </div>
