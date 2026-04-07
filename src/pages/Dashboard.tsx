@@ -11,11 +11,11 @@ const stats = [
 ];
 
 const recentCalls = [
-  { customer: "Sarah Johnson", phone: "+1 (555) 123-4567", type: "Lead", status: "Completed", duration: "5:23", date: "2 min ago" },
-  { customer: "Michael Chen", phone: "+1 (555) 234-5678", type: "Support", status: "Completed", duration: "3:45", date: "15 min ago" },
-  { customer: "Emma Wilson", phone: "+1 (555) 345-6789", type: "Lead", status: "Missed", duration: "—", date: "1 hr ago" },
-  { customer: "James Brown", phone: "+1 (555) 456-7890", type: "Sales", status: "Completed", duration: "8:12", date: "2 hrs ago" },
-  { customer: "Lisa Davis", phone: "+1 (555) 567-8901", type: "Complaint", status: "In Progress", duration: "2:10", date: "3 hrs ago" },
+  { customer: "Sarah Johnson", phone: "+1 (555) 123-4567", assignedNumber: "+1 (555) 100-0001", type: "Lead", status: "Completed", duration: "5:23", date: "2 min ago" },
+  { customer: "Michael Chen", phone: "+1 (555) 234-5678", assignedNumber: "+1 (555) 100-0002", type: "Support", status: "Completed", duration: "3:45", date: "15 min ago" },
+  { customer: "Emma Wilson", phone: "+1 (555) 345-6789", assignedNumber: "+1 (555) 100-0003", type: "Lead", status: "Missed", duration: "—", date: "1 hr ago" },
+  { customer: "James Brown", phone: "+1 (555) 456-7890", assignedNumber: "+1 (555) 100-0004", type: "Sales", status: "Completed", duration: "8:12", date: "2 hrs ago" },
+  { customer: "Lisa Davis", phone: "+1 (555) 567-8901", assignedNumber: "+1 (555) 100-0005", type: "Complaint", status: "In Progress", duration: "2:10", date: "3 hrs ago" },
 ];
 
 const statusColor = (s: string) => {
@@ -32,6 +32,78 @@ const typeColor = (t: string) => {
 };
 
 export default function Dashboard() {
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold text-foreground">Dashboard</h1>
+        <p className="text-sm text-muted-foreground mt-0.5">Overview of your AI voice agent platform</p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {stats.map((s) => (
+          <Card key={s.label}>
+            <CardContent className="pt-5 pb-4">
+              <div className="flex items-start justify-between">
+                <div>
+                  <p className="text-sm text-muted-foreground">{s.label}</p>
+                  <p className="text-2xl font-bold mt-1">{s.value}</p>
+                </div>
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                  s.positive ? "bg-success/10" : "bg-destructive/10"
+                }`}>
+                  <s.icon className={`w-5 h-5 ${s.positive ? "text-success" : "text-destructive"}`} />
+                </div>
+              </div>
+              <div className={`flex items-center gap-1 mt-2 text-xs font-medium ${s.positive ? "text-success" : "text-destructive"}`}>
+                {s.positive ? <TrendingUp className="w-3.5 h-3.5" /> : <TrendingDown className="w-3.5 h-3.5" />}
+                {s.change} vs last month
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Recent Calls</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Customer</TableHead>
+                <TableHead>Customer Phone</TableHead>
+                <TableHead>Assigned Number</TableHead>
+                <TableHead>Type</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Duration</TableHead>
+                <TableHead>Date</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {recentCalls.map((c, i) => (
+                <TableRow key={i}>
+                  <TableCell className="font-medium">{c.customer}</TableCell>
+                  <TableCell className="text-muted-foreground">{c.phone}</TableCell>
+                  <TableCell>
+                    <div className="flex items-center gap-1.5">
+                      <Phone className="w-3.5 h-3.5 text-primary" />
+                      <span className="font-medium text-primary">{c.assignedNumber}</span>
+                    </div>
+                  </TableCell>
+                  <TableCell><Badge className={typeColor(c.type)}>{c.type}</Badge></TableCell>
+                  <TableCell><Badge className={statusColor(c.status)}>{c.status}</Badge></TableCell>
+                  <TableCell>{c.duration}</TableCell>
+                  <TableCell className="text-muted-foreground">{c.date}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
   return (
     <div className="space-y-6">
       <div>
