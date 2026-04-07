@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Phone, Users, PhoneMissed, Clock, TrendingUp, TrendingDown, User } from "lucide-react";
+import { Phone, Users, PhoneMissed, Clock, TrendingUp, TrendingDown } from "lucide-react";
 
 const stats = [
   { label: "Total Calls", value: "2,847", change: "+12.5%", positive: true, icon: Phone },
