@@ -86,9 +86,9 @@ export default function Dashboard() {
                   <TableCell className="font-medium">{c.customer}</TableCell>
                   <TableCell className="text-muted-foreground">{c.phone}</TableCell>
                   <TableCell>
-                    <div className="flex items-center gap-1.5">
-                      <Phone className="w-3.5 h-3.5 text-primary" />
-                      <span className="font-medium text-primary">{c.assignedNumber}</span>
+                    <div className="inline-flex items-center gap-1.5 bg-primary/10 text-primary px-2.5 py-1 rounded-lg">
+                      <Phone className="w-3.5 h-3.5" />
+                      <span className="font-semibold text-sm tracking-wide">{c.assignedNumber}</span>
                     </div>
                   </TableCell>
                   <TableCell><Badge className={typeColor(c.type)}>{c.type}</Badge></TableCell>
